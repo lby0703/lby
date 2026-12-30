@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiikawa- 角色介绍</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FDE047',
+                        secondary: '#FEF3C7'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="min-h-screen">
+    <div class="flex min-h-screen">
+         <!-- 左侧导航栏 -->
+        <div class="w-48 bg-primary flex-shrink-0 p-6">
+            <div class="mb-8">
+                <div class="w-36 h-48 flex items-center justify-center mb-4">
+                    <img src="./images/1.png" alt="Chiikawa Logo" class="w-full h-full object-contain">
+                </div>
+            </div>
+            <nav class="space-y-3">
+                <a href="index.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">首页</a>
+                <a href="role.html" class="nav-link active block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium bg-white bg-opacity-50 rounded-lg transition-all">角色介绍</a>
+                <a href="videos.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">视频合集</a>
+                <a href="gallery.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">图片画廊</a>
+                <a href="shop.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">周边商店</a>
+                <a href="cart.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">购物车</a>
+                <a href="news.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">最新资讯</a>
+                <a href="register.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">注册</a>
+                <a href="login.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">登录</a>
+            </nav>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="flex-1 bg-secondary min-h-screen">
+              <!-- 顶部轮播图 -->
+            <div class="h-72 bg-gradient-to-r from-secondary to-primary relative overflow-hidden carousel-container">
+                <div class="carousel-track" id="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="./images/38.jpg" alt="Banner 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="./images/39.jpg" alt="Banner 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="./images/40.jpg" alt="Banner 3" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <!-- 轮播控制按钮 -->
+                <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-2" onclick="prevSlide()">
+                    <i class="ri-arrow-left-line text-gray-800"></i>
+                </button>
+                <button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-2" onclick="nextSlide()">
+                    <i class="ri-arrow-right-line text-gray-800"></i>
+                </button>
+                <!-- 轮播指示器 -->
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(0)"></button>
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(1)"></button>
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(2)"></button>
+                </div>
+            </div>
+            <div class="p-6">
+                <!-- 页面标题 -->
+                <section class="mb-8">
+                    <h1 class="text-2xl font-bold text-gray-800">Chiikawa 角色大全</h1>
+                </section>
+
+            <!-- 角色信息卡片 -->
+            <div class="space-y-6">
+                <!-- 第一个角色 -->
+                <div class="bg-orange-100 rounded-lg p-6 flex items-start space-x-6">
+                    <div class="w-32 h-32 flex-shrink-0">
+                        <img src="./images/7.jpg" alt="Chiikawa" class="w-full h-full object-cover object-top rounded-lg">
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="text-lg font-bold text-orange-600 mb-4">Chiikawa 主角详细资料</h2>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div><span class="font-medium">中文名：</span>吉伊卡哇</div>
+                            <div><span class="font-medium">性别：</span>未知</div>
+                            <div><span class="font-medium">外文名：</span>Chiikawa</div>
+                            <div><span class="font-medium">星座：</span>金牛座</div>
+                            <div><span class="font-medium">别名：</span>奇伊小鸟</div>
+                            <div><span class="font-medium">声优：</span>青木遥香</div>
+                            <div><span class="font-medium">生日：</span>青春洋溢（日本）</div>
+                            <div><span class="font-medium">特征：</span>白色小身躯，总是带着天真可爱的表情，经常和朋友们一起冒险</div>
+                            <div><span class="font-medium">性格：</span>天真，内向，善良，胆小</div>
+                            <div><span class="font-medium">中，爱哭爱笑</span></div>
+                            <div class="col-span-2"><span class="font-medium">特长：</span>吃饭，内疚，哭泣，撒娇</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二个角色 -->
+                <div class="bg-orange-100 rounded-lg p-6 flex items-start space-x-6">
+                    <div class="w-32 h-32 flex-shrink-0">
+                        <img src="./images/8.jpg" alt="Hachiware" class="w-full h-full object-cover object-top rounded-lg">
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="text-lg font-bold text-orange-600 mb-4">Chiikawa 主角详细资料</h2>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div><span class="font-medium">中文名：</span>小八</div>
+                            <div><span class="font-medium">性别：</span>雄性，雌雄，科名</div>
+                            <div><span class="font-medium">外文名：</span>hachiware</div>
+                            <div><span class="font-medium">星座：</span>金牛座</div>
+                            <div><span class="font-medium">别名：</span>八分割</div>
+                            <div><span class="font-medium">声优：</span>金田朋子</div>
+                            <div><span class="font-medium">生日：</span>明治时代（日本）</div>
+                            <div><span class="font-medium">特征：</span>在任何一个场景中，可以是最具有魅力的角色</div>
+                            <div><span class="font-medium">性格：</span>中性，平衡</div>
+                            <div><span class="font-medium">色，爱好美食和朋友们</span></div>
+                            <div class="col-span-2"><span class="font-medium">特长：</span>吃饭，睡觉，美容，娱乐</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第三个角色 -->
+                <div class="bg-orange-100 rounded-lg p-6 flex items-start space-x-6">
+                    <div class="w-32 h-32 flex-shrink-0">
+                        <img src="./images/9.jpg" alt="Usagi" class="w-full h-full object-cover object-top rounded-lg">
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="text-lg font-bold text-orange-600 mb-4">Chiikawa 主角详细资料</h2>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div><span class="font-medium">中文名：</span>兔兔</div>
+                            <div><span class="font-medium">性别：</span>兔兔，兔兔兔，兔兔，兔兔</div>
+                            <div><span class="font-medium">外文名：</span>Usagi</div>
+                            <div><span class="font-medium">星座：</span>金牛座</div>
+                            <div><span class="font-medium">别名：</span>兔子</div>
+                            <div><span class="font-medium">声优：</span>内海贤二的女儿</div>
+                            <div><span class="font-medium">生日：</span>小兔年龄（日本）</div>
+                            <div><span class="font-medium">特征：</span>兔兔</div>
+                            <div><span class="font-medium">性格：</span>兔兔</div>
+                            <div class="col-span-2"><span class="font-medium">特长：</span>兔兔，兔兔兔，兔兔，兔兔</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 作者简介 -->
+            <div class="mt-8 bg-orange-50 rounded-lg p-6">
+                <h2 class="text-lg font-bold text-orange-600 mb-4">Chiikawa 作者简介</h2>
+                <p class="text-sm text-gray-700 mb-4">
+                    ナガノ（Nagano）是一位日本漫画家，于 2017 年开始在 Twitter 上连载 Chiikawa（正式名称为「ちいかわ なんか小さくてかわいいやつ」），凭借其独特的可爱画风和温馨的故事情节，迅速获得了大量粉丝的喜爱，成为现象级的网络漫画作品。
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-medium text-gray-800 mb-2">合作</h3>
+                        <p class="text-sm text-gray-600">Joke Seen Chiikawa</p>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-gray-800 mb-2">出版时间</h3>
+                        <p class="text-sm text-gray-600">2019年上半年</p>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-gray-800 mb-2">最合作</h3>
+                        <p class="text-sm text-gray-600">吉本兴业一体一体</p>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-gray-800 mb-2">原住地</h3>
+                        <p class="text-sm text-gray-600">日本东京都</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数据统计 -->
+            <div class="mt-8 bg-white rounded-lg overflow-hidden">
+                <h2 class="text-lg font-bold text-orange-600 p-4 border-b">Chiikawa 趋势数据</h2>
+                <p class="text-sm text-gray-600 px-4 py-2">基于互联网上关于一些关于 Chiikawa 的内容数据，包括「口」里面了解的内容和网络上的内容。</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-orange-400 text-white">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">项目</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">数值</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">备注</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-4 py-3 text-sm">Chiikawa 社交媒体关注度</td>
+                                <td class="px-4 py-3 text-sm">220万</td>
+                                <td class="px-4 py-3 text-sm">基于主要社交媒体平台统计</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm">相关商品销售数量</td>
+                                <td class="px-4 py-3 text-sm">1467万</td>
+                                <td class="px-4 py-3 text-sm">全球授权商品销售统计</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm">各种权威媒体报道</td>
+                                <td class="px-4 py-3 text-sm">7月至今4000万</td>
+                                <td class="px-4 py-3 text-sm">中国媒体</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm">小红书相关话题量</td>
+                                <td class="px-4 py-3 text-sm">1054万</td>
+                                <td class="px-4 py-3 text-sm">中国小红书平台数据</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 底部版权 -->
+            <div class="mt-8 text-center text-sm text-gray-500 bg-yellow-200 py-4 rounded">
+                © Chiikawa 版权所有
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        let autoSlideInterval;
+
+        function updateCarousel() {
+            const track = document.getElementById('carousel-track');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // 更新指示器
+            const indicators = document.querySelectorAll('.absolute.bottom-4 button');
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('bg-opacity-75');
+                    indicator.classList.remove('bg-opacity-50');
+                } else {
+                    indicator.classList.add('bg-opacity-50');
+                    indicator.classList.remove('bg-opacity-75');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextSlide, 4000);
+        }
+
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+
+        // 初始化轮播
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCarousel();
+            startAutoSlide();
+
+            // 鼠标悬停时暂停自动轮播
+            const carousel = document.querySelector('.carousel-container');
+            carousel.addEventListener('mouseenter', stopAutoSlide);
+            carousel.addEventListener('mouseleave', startAutoSlide);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiikawa - 图片画廊</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FDE047',
+                        secondary: '#FEF3C7'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="min-h-screen">
+    <div class="flex min-h-screen">
+        <!-- 左侧导航栏 -->
+        <div class="w-48 bg-primary flex-shrink-0 p-6">
+            <div class="mb-8">
+                <div class="w-36 h-48 flex items-center justify-center mb-4">
+                    <img src="./images/1.png" alt="Chiikawa Logo" class="w-full h-full object-contain">
+                </div>
+            </div>
+            <nav class="space-y-3">
+                <a href="index.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">首页</a>
+                <a href="role.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">角色介绍</a>
+                <a href="videos.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">视频合集</a>
+                <a href="gallery.html" class="nav-link active block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium bg-white bg-opacity-50 rounded-lg transition-all">图片画廊</a>
+                <a href="shop.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">周边商店</a>
+                <a href="cart.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">购物车</a>
+                <a href="news.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">最新资讯</a>
+                <a href="register.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">注册</a>
+                <a href="login.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">登录</a>
+            </nav>
+        </div>
+        <!-- 右侧主内容区 -->
+        <div class="flex-1 bg-secondary min-h-screen flex flex-col">
+              <!-- 顶部轮播图 -->
+            <div class="h-72 bg-gradient-to-r from-secondary to-primary relative overflow-hidden carousel-container">
+                <div class="carousel-track" id="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="./images/38.jpg" alt="Banner 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="./images/39.jpg" alt="Banner 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="./images/40.jpg" alt="Banner 3" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <!-- 轮播控制按钮 -->
+                <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-2" onclick="prevSlide()">
+                    <i class="ri-arrow-left-line text-gray-800"></i>
+                </button>
+                <button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-2" onclick="nextSlide()">
+                    <i class="ri-arrow-right-line text-gray-800"></i>
+                </button>
+                <!-- 轮播指示器 -->
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(0)"></button>
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(1)"></button>
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(2)"></button>
+                </div>
+            </div>
+
+            <div class="flex-1 p-8">
+                <!-- 页面标题 -->
+                <section class="mb-12">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-4">Chiikawa 图片画廊</h1>
+                    <p class="text-gray-600 leading-relaxed">
+                        收集了Chiikawa世界中最可爱的图片，包括角色插画、场景图片、官方壁纸等。点击图片可以查看大图，右键点击可下载单张图片！
+                    </p>
+                </section>
+
+                <!-- 图片分类 -->
+                <section class="mb-8">
+                    <div class="flex space-x-4 mb-6">
+                        <button class="px-4 py-2 bg-primary text-gray-800 rounded-lg font-medium" onclick="filterGallery('all')">全部</button>
+                        <button class="px-4 py-2 bg-white text-gray-600 rounded-lg font-medium hover:bg-primary" onclick="filterGallery('characters')">角色插画</button>
+                        <button class="px-4 py-2 bg-white text-gray-600 rounded-lg font-medium hover:bg-primary" onclick="filterGallery('scenes')">场景图片</button>
+                        <button class="px-4 py-2 bg-white text-gray-600 rounded-lg font-medium hover:bg-primary" onclick="filterGallery('wallpapers')">官方壁纸</button>
+                    </div>
+                </section>
+
+                <!-- 图片网格 -->
+                <section class="mb-12">
+                    <div class="grid grid-cols-4 gap-4" id="gallery-grid">
+                        <!-- 角色插画 -->
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer relative group" data-category="characters" onclick="openImage('./images/1.jpg', '吉伊可爱插画')">
+                            <img src="./images/1.jpg" alt="吉伊" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">吉伊可爱插画</h4>
+                                <p class="text-xs text-gray-500">角色插画</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer" data-category="characters" onclick="openImage('./images/2.jpg', '小八开心表情')">
+                            <img src="./images/2.jpg" alt="小八" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">小八开心表情</h4>
+                                <p class="text-xs text-gray-500">角色插画</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer" data-category="characters" onclick="openImage('./images/3.jpg', '乌萨奇萌萌哒')">
+                            <img src="./images/3.jpg" alt="乌萨奇" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">乌萨奇萌萌哒</h4>
+                                <p class="text-xs text-gray-500">角色插画</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer" data-category="characters" onclick="openImage('./images/4.jpg', '莫莫伽睡觉')">
+                            <img src="./images/4.jpg" alt="莫莫伽" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">莫莫伽睡觉</h4>
+                                <p class="text-xs text-gray-500">角色插画</p>
+                            </div>
+                        </div>
+
+                        <!-- 场景图片 -->
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer" data-category="scenes" onclick="openImage('./images/11.jpg', '搬家场景')">
+                            <img src="./images/11.jpg" alt="搬家场景" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">搬家场景</h4>
+                                <p class="text-xs text-gray-500">场景图片</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer" data-category="scenes" onclick="openImage('./images/12.jpg', '主题乐园')">
+                            <img src="./images/12.jpg" alt="主题乐园" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">主题乐园</h4>
+                                <p class="text-xs text-gray-500">场景图片</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer" data-category="scenes" onclick="openImage('./images/13.jpg', '圣诞主题')">
+                            <img src="./images/13.jpg" alt="圣诞主题" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">圣诞主题</h4>
+                                <p class="text-xs text-gray-500">场景图片</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer" data-category="scenes" onclick="openImage('./images/14.jpg', '温馨小屋')">
+                            <img src="./images/14.jpg" alt="温馨小屋" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">温馨小屋</h4>
+                                <p class="text-xs text-gray-500">场景图片</p>
+                            </div>
+                        </div>
+
+                        <!-- 官方壁纸 -->
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer" data-category="wallpapers" onclick="openImage('./images/15.jpg', '官方壁纸1')">
+                            <img src="./images/15.jpg" alt="官方壁纸1" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">官方壁纸1</h4>
+                                <p class="text-xs text-gray-500">官方壁纸</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer" data-category="wallpapers" onclick="openImage('./images/16.jpg', '官方壁纸2')">
+                            <img src="./images/16.jpg" alt="官方壁纸2" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">官方壁纸2</h4>
+                                <p class="text-xs text-gray-500">官方壁纸</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer" data-category="wallpapers" onclick="openImage('./images/17.jpg', '官方壁纸3')">
+                            <img src="./images/17.jpg" alt="官方壁纸3" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">官方壁纸3</h4>
+                                <p class="text-xs text-gray-500">官方壁纸</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-sm cursor-pointer" data-category="wallpapers" onclick="openImage('./images/18.jpg', '官方壁纸4')">
+                            <img src="./images/18.jpg" alt="官方壁纸4" class="w-full h-48 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-gray-800 text-sm">官方壁纸4</h4>
+                                <p class="text-xs text-gray-500">官方壁纸</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 固定页脚 -->
+            <footer class="bg-primary bg-opacity-50 p-4 text-center mt-auto">
+                <p class="text-sm text-gray-700">© Chiikawa 版权所有</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- 图片预览模态框 -->
+    <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="max-w-4xl max-h-full p-4">
+            <div class="relative">
+                <img id="modal-image" src="" alt="" class="max-w-full max-h-full object-contain rounded-lg">
+                <button class="absolute top-4 right-4 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full p-2" onclick="closeImageModal()">
+                    <i class="ri-close-line text-white text-xl"></i>
+                </button>
+                <div class="absolute bottom-4 left-4 bg-black bg-opacity-50 text-white p-3 rounded-lg">
+                    <h3 id="modal-title" class="font-medium"></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        let autoSlideInterval;
+
+        function updateCarousel() {
+            const track = document.getElementById('carousel-track');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // 更新指示器
+            const indicators = document.querySelectorAll('.absolute.bottom-4 button');
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('bg-opacity-75');
+                    indicator.classList.remove('bg-opacity-50');
+                } else {
+                    indicator.classList.add('bg-opacity-50');
+                    indicator.classList.remove('bg-opacity-75');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextSlide, 4000);
+        }
+
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('section button');
+
+            // 更新按钮状态
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-primary');
+                btn.classList.add('bg-white', 'text-gray-600');
+            });
+            event.target.classList.add('bg-primary');
+            event.target.classList.remove('bg-white', 'text-gray-600');
+
+            // 过滤图片
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function openImage(src, title) {
+            document.getElementById('modal-image').src = src;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('image-modal').classList.remove('hidden');
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').classList.add('hidden');
+        }
+
+        function downloadImage(imageUrl, filename) {
+            const link = document.createElement('a');
+            link.href = imageUrl;
+            link.download = filename || 'chiikawa-image.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function downloadAllImages() {
+            const images = document.querySelectorAll('.gallery-item img');
+            let downloadCount = 0;
+
+            images.forEach((img, index) => {
+                setTimeout(() => {
+                    const filename = `chiikawa-image-${index + 1}.jpg`;
+                    downloadImage(img.src, filename);
+                    downloadCount++;
+
+                    if (downloadCount === images.length) {
+                        alert(`已开始下载 ${images.length} 张图片！`);
+                    }
+                }, index * 500); // 每500ms下载一张，避免浏览器阻止
+            });
+        }
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCarousel();
+            startAutoSlide();
+
+            // 鼠标悬停时暂停自动轮播
+            const carousel = document.querySelector('.carousel-container');
+            carousel.addEventListener('mouseenter', stopAutoSlide);
+            carousel.addEventListener('mouseleave', startAutoSlide);
+
+            // ESC键关闭模态框
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeImageModal();
+                }
+            });
+
+            // 点击模态框背景关闭
+            document.getElementById('image-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeImageModal();
+                }
+            });
+
+            // 为每个图片添加右键下载功能
+            const galleryImages = document.querySelectorAll('.gallery-item img');
+            galleryImages.forEach((img, index) => {
+                img.addEventListener('contextmenu', function(e) {
+                    e.preventDefault();
+                    const filename = `chiikawa-image-${index + 1}.jpg`;
+                    downloadImage(this.src, filename);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

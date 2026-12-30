@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最新资讯 - Chiikawa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <!-- 移除可能影响样式的额外 CSS 文件 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FDE047',
+                        secondary: '#FEF3C7'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="min-h-screen">
+    <div class="flex min-h-screen">
+     <!-- 左侧导航栏 -->
+        <div class="w-48 bg-primary flex-shrink-0 p-6">
+            <div class="mb-8">
+                <div class="w-36 h-48 flex items-center justify-center mb-4">
+                    <img src="./images/1.png" alt="Chiikawa Logo" class="w-full h-full object-contain">
+                </div>
+            </div>
+            <nav class="space-y-3">
+                <a href="index.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">首页</a>
+                <a href="role.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">角色介绍</a>
+                <a href="videos.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">视频合集</a>
+                <a href="gallery.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">图片画廊</a>
+                <a href="shop.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">周边商店</a>
+                <a href="cart.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">购物车</a>
+                <a href="news.html" class="nav-link active block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium bg-white bg-opacity-50 rounded-lg transition-all">最新资讯</a>
+                <a href="register.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">注册</a>
+                <a href="login.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">登录</a>
+            </nav>
+        </div>
+        <!-- 右侧主内容区 -->
+        <div class="flex-1 bg-secondary min-h-screen flex flex-col">
+             <!-- 顶部轮播图 -->
+            <div class="h-72 bg-gradient-to-r from-secondary to-primary relative overflow-hidden carousel-container">
+                <div class="carousel-track" id="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="./images/38.jpg" alt="Banner 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="./images/39.jpg" alt="Banner 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="./images/40.jpg" alt="Banner 3" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <!-- 轮播控制按钮 -->
+                <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-2" onclick="prevSlide()">
+                    <i class="ri-arrow-left-line text-gray-800"></i>
+                </button>
+                <button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-2" onclick="nextSlide()">
+                    <i class="ri-arrow-right-line text-gray-800"></i>
+                </button>
+                <!-- 轮播指示器 -->
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(0)"></button>
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(1)"></button>
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(2)"></button>
+                </div>
+            </div>
+
+            <div class="flex-1 p-8">
+                <!-- 页面标题 -->
+                <section class="mb-12">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-4">Chiikawa 最新资讯</h1>
+                    <p class="text-gray-600 leading-relaxed">
+                        第一时间了解Chiikawa的最新动态，包括新作品发布、周边商品上市、活动资讯等精彩内容！
+                    </p>
+                </section>
+
+                <!-- 资讯列表 -->
+                <section class="mb-12">
+                    <div class="space-y-6">
+                        <!-- 资讯1 -->
+                        <article class="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start space-x-4">
+                                <img src="./images/35.jpg" alt="新动画发布" class="w-24 h-24 object-cover rounded-lg flex-shrink-0">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="bg-red-100 text-red-600 px-2 py-1 rounded text-xs font-medium">重要</span>
+                                        <span class="text-gray-500 text-sm">2024年7月30日</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-gray-800 mb-2">Chiikawa新动画系列即将播出！</h3>
+                                    <p class="text-gray-600 text-sm leading-relaxed">
+                                        备受期待的Chiikawa新动画系列将于下个月正式播出，这次将带来更多精彩的冒险故事和温馨的日常生活片段...
+                                    </p>
+                                    <a href="#" class="text-pink-500 hover:text-pink-600 text-sm font-medium mt-2 inline-block">阅读更多 →</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 资讯2 -->
+                        <article class="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start space-x-4">
+                                <img src="./images/36.jpg" alt="周边商品" class="w-24 h-24 object-cover rounded-lg flex-shrink-0">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="bg-blue-100 text-blue-600 px-2 py-1 rounded text-xs font-medium">商品</span>
+                                        <span class="text-gray-500 text-sm">2024年7月28日</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-gray-800 mb-2">夏季限定周边商品上市</h3>
+                                    <p class="text-gray-600 text-sm leading-relaxed">
+                                        全新的夏季限定周边商品系列现已上市，包括可爱的T恤、帽子、水杯等实用商品，快来选购你喜欢的款式吧...
+                                    </p>
+                                    <a href="#" class="text-pink-500 hover:text-pink-600 text-sm font-medium mt-2 inline-block">阅读更多 →</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 资讯3 -->
+                        <article class="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start space-x-4">
+                                <img src="./images/37.jpg" alt="粉丝活动" class="w-24 h-24 object-cover rounded-lg flex-shrink-0">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="bg-green-100 text-green-600 px-2 py-1 rounded text-xs font-medium">活动</span>
+                                        <span class="text-gray-500 text-sm">2024年7月25日</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-gray-800 mb-2">Chiikawa粉丝见面会即将举办</h3>
+                                    <p class="text-gray-600 text-sm leading-relaxed">
+                                        为了感谢广大粉丝的支持，我们将在下个月举办Chiikawa粉丝见面会，届时将有精彩的互动环节和限定礼品...
+                                    </p>
+                                    <a href="#" class="text-pink-500 hover:text-pink-600 text-sm font-medium mt-2 inline-block">阅读更多 →</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 固定页脚 -->
+            <footer class="bg-primary bg-opacity-50 p-4 text-center mt-auto">
+                <p class="text-sm text-gray-700">© Chiikawa 版权所有</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        let autoSlideInterval;
+
+        function updateCarousel() {
+            const track = document.getElementById('carousel-track');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // 更新指示器
+            const indicators = document.querySelectorAll('.absolute.bottom-4 button');
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('bg-opacity-75');
+                    indicator.classList.remove('bg-opacity-50');
+                } else {
+                    indicator.classList.add('bg-opacity-50');
+                    indicator.classList.remove('bg-opacity-75');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextSlide, 4000);
+        }
+
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+
+        // 初始化轮播
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCarousel();
+            startAutoSlide();
+            
+            // 鼠标悬停时暂停自动轮播
+            const carousel = document.querySelector('.carousel-container');
+            carousel.addEventListener('mouseenter', stopAutoSlide);
+            carousel.addEventListener('mouseleave', startAutoSlide);
+        });
+    </script>
+</body>
+</html>
