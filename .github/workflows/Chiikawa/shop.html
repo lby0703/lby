@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiikawa - 周边商店</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FDE047',
+                        secondary: '#FEF3C7'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="min-h-screen">
+    <div class="flex min-h-screen">
+         <!-- 左侧导航栏 -->
+        <div class="w-48 bg-primary flex-shrink-0 p-6">
+            <div class="mb-8">
+                <div class="w-36 h-48 flex items-center justify-center mb-4">
+                    <img src="./images/1.png" alt="Chiikawa Logo" class="w-full h-full object-contain">
+                </div>
+            </div>
+            <nav class="space-y-3">
+                <a href="index.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">首页</a>
+                <a href="role.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">角色介绍</a>
+                <a href="videos.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">视频合集</a>
+                <a href="gallery.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">图片画廊</a>
+                <a href="shop.html" class="nav-link active block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium bg-white bg-opacity-50 rounded-lg transition-all">周边商店</a>
+                <a href="cart.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">购物车</a>
+                <a href="news.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">最新资讯</a>
+                <a href="register.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">注册</a>
+                <a href="login.html" class="nav-link block text-gray-700 hover:text-gray-900 py-3 px-4 text-sm font-medium hover:bg-white hover:bg-opacity-30 rounded-lg transition-all">登录</a>
+            </nav>
+        </div>
+        <!-- 右侧主内容区 -->
+        <div class="flex-1 bg-secondary min-h-screen flex flex-col">
+              <!-- 顶部轮播图 -->
+            <div class="h-72 bg-gradient-to-r from-secondary to-primary relative overflow-hidden carousel-container">
+                <div class="carousel-track" id="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="./images/38.jpg" alt="Banner 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="./images/39.jpg" alt="Banner 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="./images/40.jpg" alt="Banner 3" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <!-- 轮播控制按钮 -->
+                <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-2" onclick="prevSlide()">
+                    <i class="ri-arrow-left-line text-gray-800"></i>
+                </button>
+                <button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-2" onclick="nextSlide()">
+                    <i class="ri-arrow-right-line text-gray-800"></i>
+                </button>
+                <!-- 轮播指示器 -->
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(0)"></button>
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(1)"></button>
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75" onclick="goToSlide(2)"></button>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <!-- 页面标题 -->
+                <section class="mb-12">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-4">Chiikawa 周边商店</h1>
+                    <p class="text-gray-600 leading-relaxed">
+                        精选Chiikawa官方周边商品，包括毛绒玩具、文具用品、服装配饰等。所有商品均为正版授权，品质保证！
+                    </p>
+                </section>
+
+                <!-- 商品分类 -->
+                <section class="mb-8">
+                    <div class="flex space-x-4 mb-6">
+                        <button class="px-4 py-2 bg-primary text-gray-800 rounded-lg font-medium" onclick="filterProducts('all')">全部商品</button>
+                        <button class="px-4 py-2 bg-white text-gray-600 rounded-lg font-medium hover:bg-primary" onclick="filterProducts('toys')">毛绒玩具</button>
+                        <button class="px-4 py-2 bg-white text-gray-600 rounded-lg font-medium hover:bg-primary" onclick="filterProducts('stationery')">文具用品</button>
+                        <button class="px-4 py-2 bg-white text-gray-600 rounded-lg font-medium hover:bg-primary" onclick="filterProducts('clothing')">服装配饰</button>
+                        <button class="px-4 py-2 bg-white text-gray-600 rounded-lg font-medium hover:bg-primary" onclick="filterProducts('home')">家居用品</button>
+                    </div>
+                </section>
+
+                <!-- 商品网格 -->
+                <section class="mb-12">
+                    <div class="grid grid-cols-4 gap-6" id="products-grid">
+                        <!-- 毛绒玩具 -->
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="toys">
+                            <img src="./images/23.jpg" alt="吉伊毛绒玩具" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">吉伊毛绒玩具</h4>
+                                <p class="text-xs text-gray-500 mb-2">毛绒玩具</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥128</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('toy1')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="toys">
+                            <img src="./images/24.jpg" alt="小八毛绒玩具" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">小八毛绒玩具</h4>
+                                <p class="text-xs text-gray-500 mb-2">毛绒玩具</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥138</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('toy2')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="toys">
+                            <img src="./images/25.jpg" alt="乌萨奇毛绒玩具" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">乌萨奇毛绒玩具</h4>
+                                <p class="text-xs text-gray-500 mb-2">毛绒玩具</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥118</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('toy3')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="toys">
+                            <img src="./images/26.jpg" alt="莫莫伽毛绒玩具" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">莫莫伽毛绒玩具</h4>
+                                <p class="text-xs text-gray-500 mb-2">毛绒玩具</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥108</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('toy4')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 文具用品 -->
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="stationery">
+                            <img src="./images/27.jpg" alt="Chiikawa笔记本" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">Chiikawa笔记本</h4>
+                                <p class="text-xs text-gray-500 mb-2">文具用品</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥28</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('stationery1')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="stationery">
+                            <img src="./images/28.jpg" alt="角色贴纸套装" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">角色贴纸套装</h4>
+                                <p class="text-xs text-gray-500 mb-2">文具用品</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥18</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('stationery2')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 服装配饰 -->
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="clothing">
+                            <img src="./images/29.jpg" alt="Chiikawa T恤" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">Chiikawa T恤</h4>
+                                <p class="text-xs text-gray-500 mb-2">服装配饰</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥88</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('clothing1')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="clothing">
+                            <img src="./images/30.jpg" alt="角色帽子" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">角色帽子</h4>
+                                <p class="text-xs text-gray-500 mb-2">服装配饰</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥68</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('clothing2')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 家居用品 -->
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="home">
+                            <img src="./images/31.jpg" alt="Chiikawa马克杯" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">Chiikawa马克杯</h4>
+                                <p class="text-xs text-gray-500 mb-2">家居用品</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥48</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('home1')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="home">
+                            <img src="./images/32.jpg" alt="角色抱枕" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">角色抱枕</h4>
+                                <p class="text-xs text-gray-500 mb-2">家居用品</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥78</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('home2')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="home">
+                            <img src="./images/33.jpg" alt="主题餐具套装" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">主题餐具套装</h4>
+                                <p class="text-xs text-gray-500 mb-2">家居用品</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥158</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('home3')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm" data-category="home">
+                            <img src="./images/34.jpg" alt="圣诞装饰套装" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">圣诞装饰套装</h4>
+                                <p class="text-xs text-gray-500 mb-2">家居用品</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-lg font-bold text-pink-500">¥98</span>
+                                    <button class="px-3 py-1 bg-primary text-gray-800 rounded text-sm hover:bg-opacity-80" onclick="addToCart('home4')">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 购物车提示 -->
+                <div id="cart-notification" class="fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300">
+                    商品已添加到购物车！
+                </div>
+
+                <!-- 页脚 -->
+                <footer class="bg-primary bg-opacity-50 rounded-lg p-4 text-center">
+                    <p class="text-sm text-gray-700">© Chiikawa 版权所有</p>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        let autoSlideInterval;
+        let cart = [];
+
+        function updateCarousel() {
+            const track = document.getElementById('carousel-track');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // 更新指示器
+            const indicators = document.querySelectorAll('.absolute.bottom-4 button');
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('bg-opacity-75');
+                    indicator.classList.remove('bg-opacity-50');
+                } else {
+                    indicator.classList.add('bg-opacity-50');
+                    indicator.classList.remove('bg-opacity-75');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextSlide, 4000);
+        }
+
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+
+        function filterProducts(category) {
+            const items = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('section button');
+
+            // 更新按钮状态
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-primary');
+                btn.classList.add('bg-white', 'text-gray-600');
+            });
+            event.target.classList.add('bg-primary');
+            event.target.classList.remove('bg-white', 'text-gray-600');
+
+            // 过滤商品
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function addToCart(productId) {
+            cart.push(productId);
+            showCartNotification();
+        }
+
+        function showCartNotification() {
+            const notification = document.getElementById('cart-notification');
+            notification.classList.remove('translate-x-full');
+            notification.classList.add('translate-x-0');
+
+            setTimeout(() => {
+                notification.classList.remove('translate-x-0');
+                notification.classList.add('translate-x-full');
+            }, 2000);
+        }
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCarousel();
+            startAutoSlide();
+
+            // 鼠标悬停时暂停自动轮播
+            const carousel = document.querySelector('.carousel-container');
+            carousel.addEventListener('mouseenter', stopAutoSlide);
+            carousel.addEventListener('mouseleave', startAutoSlide);
+        });
+    </script>
+</body>
+</html>
